@@ -90,8 +90,10 @@
 
 ## Requirements
 
-- Python 3.11 or later
-- `je_action_core`, installed with it: the action executor MailThunder shares with APITestka, LoadDensity and FileAutomation (it uses only the Python standard library)
+- Python 3.11 or later (3.11 to 3.14)
+- `je_action_core` 0.0.1 or later, installed with it: the action executor MailThunder shares with APITestka, LoadDensity and FileAutomation (it uses only the Python standard library)
+
+Nothing else is needed: SMTP, IMAP, Microsoft Graph, OAuth2, templates, triggers and Studio are built on the standard library.
 
 ---
 
@@ -867,7 +869,7 @@ MailThunder can scaffold a project with pre-built templates:
 ```python
 from je_mail_thunder import create_project_dir
 
-create_project_dir()  # Creates in current directory
+create_project_dir()  # Creates MailThunder/ in the current directory
 # or
 create_project_dir(project_path="/path/to/project", parent_name="MyMailProject")
 ```
@@ -951,6 +953,8 @@ client.close()
 ```
 
 Send `"quit_server"` to shut down the server.
+
+The default port is 9942. A request is read in one receive of up to 8192 bytes (a larger one is rejected) and holds at most 256 actions, each `[name]` or `[name, arguments]`; it may also be the `{"mail_thunder": [...]}` document of an action file.
 
 ---
 
