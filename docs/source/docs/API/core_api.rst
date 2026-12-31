@@ -568,7 +568,7 @@ Monitoring and More Providers
      - A ``MailSender`` and ``MailStore`` over ``.eml`` files, registered as ``file``
    * - ``SERVER_PRESETS``
      - ``je_mail_thunder.core.account``: the SMTP / IMAP servers of ``google``, ``microsoft``, ``yahoo``,
-       ``icloud``, ``zoho`` and ``fastmail``
+       ``icloud``, ``zoho``, ``fastmail`` and ``freemail``
 
 ----
 

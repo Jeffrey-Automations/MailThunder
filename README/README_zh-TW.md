@@ -67,7 +67,7 @@
 - **郵件事件與觸發器** — `mail.on("message_received", handler, filter={...})` 提供與供應商無關的事件，`mail.watch()` 以輪詢或 IMAP IDLE 監看新郵件
 - **Microsoft Graph 供應商** — 以 OAuth2 透過 Graph API 寄送、建立草稿、讀取與刪除 Microsoft 365 郵件，並提供輪詢與 webhook 觸發器
 - **監控** — 只能附加的稽核日誌、每個供應商的健康報告，以及帶簽章的對外 webhook，全部由郵件事件驅動
-- **更多供應商** — Yahoo、iCloud、Zoho 與 Fastmail 的預設值，以及把郵件留在磁碟上、供試跑使用的 `file` 供應商
+- **更多供應商** — Yahoo、iCloud、Zoho、Fastmail 與 Freemail 的預設值，以及把郵件留在磁碟上、供試跑使用的 `file` 供應商
 - **專案郵件層** — 專案把供應商、政策、模板與觸發器放在 `mail/`，`project_mail()` 就能給程式一個設定好的 `Mail`
 - **MailThunder Studio** — 本機頁面（`python -m je_mail_thunder.studio`），可查看帳號、模板、觸發器、政策、專案郵件層與日誌，由標準函式庫提供服務
 - **SMTP 支援** — 透過隱含式 TLS 寄送郵件，預設使用 Gmail，也可自訂其他 SMTP 服務；或透過 STARTTLS（Microsoft 365）
@@ -260,6 +260,7 @@ Mail(account=MailAccount(                   # 其他任何 SMTP / IMAP 伺服器
 | `microsoft` | SMTP，`smtp.office365.com:587`，STARTTLS | IMAP，`outlook.office365.com` |
 | `microsoft_graph` | Microsoft Graph，`https://graph.microsoft.com/v1.0`（只能用 OAuth2） | Microsoft Graph |
 | `yahoo`、`zoho`、`fastmail` | 465 埠的 SMTP，隱含式 TLS（`smtp.mail.yahoo.com`、`smtp.zoho.com`、`smtp.fastmail.com`）；以應用程式密碼登入 | IMAP（`imap.mail.yahoo.com`、`imap.zoho.com`、`imap.fastmail.com`） |
+| `freemail`（[Free Custom Domain Email](https://freecustomdomain.email/)） | SMTP，`mail.freecustomdomain.email:465`，隱含式 TLS。使用完整信箱地址和在控制台 **Mail apps** 中建立的郵件應用程式密碼。 | IMAP，`mail.freecustomdomain.email:993`，隱含式 TLS |
 | `icloud` | SMTP，`smtp.mail.me.com:587`，STARTTLS；以應用程式密碼登入 | IMAP，`imap.mail.me.com` |
 | `file` | 不會寄出任何東西：每封郵件都寫成 `mail_outbox/Sent` 底下的 `.eml` 檔（以 `MAIL_THUNDER_FILE_PROVIDER_DIR` 指定目錄） | 資料夾裡的 `.eml` 檔，例如 `mail_outbox/INBOX` |
 | `smtp` | 帳號 `MailServers` 指定的 SMTP（465 埠的隱含式 TLS，或 `smtp_starttls=True` 的 587 埠） | 帳號 `MailServers` 指定的 IMAP |

@@ -48,7 +48,7 @@ config.py
      - 意義
    * - ``PROVIDER``
      - 已註冊的供應商名稱：``"google"``、``"microsoft"``、``"microsoft_graph"``、``"yahoo"``、
-       ``"icloud"``、``"zoho"``、``"fastmail"``、``"smtp"`` 或 ``"file"``
+       ``"icloud"``、``"zoho"``、``"fastmail"``、``"freemail"``、``"smtp"`` 或 ``"file"``
    * - ``AUTH``
      - 認證物件。省略時登入資訊來自 ``mail_thunder_content.json`` 或環境變數，
        這樣認證資訊就不會出現在專案的檔案裡

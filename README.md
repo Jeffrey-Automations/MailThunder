@@ -67,7 +67,7 @@
 - **Mail events and triggers** — `mail.on("message_received", handler, filter={...})` with provider-independent events, and `mail.watch()` to notice new mail by polling or IMAP IDLE
 - **Microsoft Graph provider** — Send, draft, read and delete Microsoft 365 mail over the Graph API with OAuth2, with polling and webhook triggers
 - **Monitoring** — An append-only audit log, a health report per provider, and signed outgoing webhooks, all fed by the mail events
-- **More providers** — Yahoo, iCloud, Zoho and Fastmail presets, and a `file` provider that keeps mail on disk for dry runs
+- **More providers** — Yahoo, iCloud, Zoho, Fastmail and Freemail presets, and a `file` provider that keeps mail on disk for dry runs
 - **Project mail layer** — A project keeps its provider, policy, templates and triggers in `mail/`, and `project_mail()` gives its code a ready `Mail`
 - **MailThunder Studio** — A local page (`python -m je_mail_thunder.studio`) for the account, templates, triggers, policies, the project's mail layer and the logs, served by the standard library
 - **SMTP support** — Send emails over implicit TLS with Gmail (default) or any SMTP provider, or over STARTTLS (Microsoft 365)
@@ -264,6 +264,7 @@ Mail(account=MailAccount(                   # any other SMTP / IMAP server
 | `microsoft` | SMTP, `smtp.office365.com:587`, STARTTLS | IMAP, `outlook.office365.com` |
 | `microsoft_graph` | Microsoft Graph, `https://graph.microsoft.com/v1.0` (OAuth2 only) | Microsoft Graph |
 | `yahoo`, `zoho`, `fastmail` | SMTP on 465, implicit TLS (`smtp.mail.yahoo.com`, `smtp.zoho.com`, `smtp.fastmail.com`); log in with an app password | IMAP (`imap.mail.yahoo.com`, `imap.zoho.com`, `imap.fastmail.com`) |
+| `freemail` ([Free Custom Domain Email](https://freecustomdomain.email/)) | SMTP, `mail.freecustomdomain.email:465`, implicit TLS. Use the full mailbox address and a mail app password from **Mail apps** in the Freemail dashboard. | IMAP, `mail.freecustomdomain.email:993`, implicit TLS |
 | `icloud` | SMTP, `smtp.mail.me.com:587`, STARTTLS; log in with an app password | IMAP, `imap.mail.me.com` |
 | `file` | nothing is sent: each message is written as an `.eml` file under `mail_outbox/Sent` (`MAIL_THUNDER_FILE_PROVIDER_DIR` names the directory) | the `.eml` files of a folder, e.g. `mail_outbox/INBOX` |
 | `smtp` | SMTP on the account's `MailServers` (implicit TLS on 465, or `smtp_starttls=True` on 587) | IMAP on the account's `MailServers` |

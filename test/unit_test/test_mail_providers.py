@@ -157,6 +157,18 @@ def test_the_presets_and_their_ports():
     assert MailServers(smtp_host="mail.example.com", smtp_port=2525).port == 2525
 
 
+def test_freemail_uses_a_mail_app_password_with_an_smtp_sender_and_an_imap_store():
+    account = MailAccount(provider="freemail", auth=_AUTH)
+    servers = account.resolved_servers
+    assert servers.smtp_host == servers.imap_host == "mail.freecustomdomain.email"
+    assert servers.port == 465
+    assert not servers.smtp_starttls
+    assert account.authentication() is _AUTH
+    sender, store = create_providers(account)
+    assert isinstance(sender, SMTPProvider)
+    assert isinstance(store, IMAPProvider)
+
+
 def test_a_generic_account_needs_its_servers():
     with pytest.raises(MailThunderProviderException, match="has no known servers"):
         _ = MailAccount(provider="smtp").resolved_servers

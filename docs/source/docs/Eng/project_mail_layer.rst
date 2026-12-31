@@ -50,7 +50,7 @@ Every name is optional. Without ``config.py`` the project gets the same ``Mail()
      - Meaning
    * - ``PROVIDER``
      - A registered provider name: ``"google"``, ``"microsoft"``, ``"microsoft_graph"``, ``"yahoo"``,
-       ``"icloud"``, ``"zoho"``, ``"fastmail"``, ``"smtp"`` or ``"file"``
+       ``"icloud"``, ``"zoho"``, ``"fastmail"``, ``"freemail"``, ``"smtp"`` or ``"file"``
    * - ``AUTH``
      - An authentication object. Without it the login comes from ``mail_thunder_content.json`` or the
        environment, which keeps credentials out of the project's files

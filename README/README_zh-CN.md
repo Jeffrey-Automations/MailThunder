@@ -67,7 +67,7 @@
 - **邮件事件与触发器** — `mail.on("message_received", handler, filter={...})` 提供与提供商无关的事件，`mail.watch()` 以轮询或 IMAP IDLE 监看新邮件
 - **Microsoft Graph 提供商** — 以 OAuth2 通过 Graph API 发送、创建草稿、读取与删除 Microsoft 365 邮件，并提供轮询与 webhook 触发器
 - **监控** — 只能附加的审计日志、每个提供商的健康报告，以及带签章的对外 webhook，全部由邮件事件驱动
-- **更多提供商** — Yahoo、iCloud、Zoho 与 Fastmail 的默认值，以及把邮件留在磁盘上、供试跑使用的 `file` 提供商
+- **更多提供商** — Yahoo、iCloud、Zoho、Fastmail 与 Freemail 的默认值，以及把邮件留在磁盘上、供试跑使用的 `file` 提供商
 - **项目邮件层** — 项目把提供商、策略、模板与触发器放在 `mail/`，`project_mail()` 就能给程序一个设置好的 `Mail`
 - **MailThunder Studio** — 本机页面（`python -m je_mail_thunder.studio`），可查看帐号、模板、触发器、策略、项目邮件层与日志，由标准库提供服务
 - **SMTP 支持** — 通过隐式 TLS 发送邮件，默认使用 Gmail，也可自定义其他 SMTP 服务；或通过 STARTTLS（Microsoft 365）
@@ -260,6 +260,7 @@ Mail(account=MailAccount(                   # 其他任何 SMTP / IMAP 服务器
 | `microsoft` | SMTP，`smtp.office365.com:587`，STARTTLS | IMAP，`outlook.office365.com` |
 | `microsoft_graph` | Microsoft Graph，`https://graph.microsoft.com/v1.0`（只能用 OAuth2） | Microsoft Graph |
 | `yahoo`、`zoho`、`fastmail` | 465 端口的 SMTP，隐含式 TLS（`smtp.mail.yahoo.com`、`smtp.zoho.com`、`smtp.fastmail.com`）；以应用程序密码登录 | IMAP（`imap.mail.yahoo.com`、`imap.zoho.com`、`imap.fastmail.com`） |
+| `freemail`（[Free Custom Domain Email](https://freecustomdomain.email/)） | SMTP，`mail.freecustomdomain.email:465`，隐含式 TLS。使用完整邮箱地址和在控制台 **Mail apps** 中创建的邮件应用密码。 | IMAP，`mail.freecustomdomain.email:993`，隐含式 TLS |
 | `icloud` | SMTP，`smtp.mail.me.com:587`，STARTTLS；以应用程序密码登录 | IMAP，`imap.mail.me.com` |
 | `file` | 不会发出任何东西：每封邮件都写成 `mail_outbox/Sent` 底下的 `.eml` 档（以 `MAIL_THUNDER_FILE_PROVIDER_DIR` 指定目录） | 文件夹里的 `.eml` 档，例如 `mail_outbox/INBOX` |
 | `smtp` | 账号 `MailServers` 指定的 SMTP（465 端口的隐式 TLS，或 `smtp_starttls=True` 的 587 端口） | 账号 `MailServers` 指定的 IMAP |

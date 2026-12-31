@@ -161,6 +161,10 @@
      - 465 埠的 SMTP，隱含式 TLS（``smtp.mail.yahoo.com``、``smtp.zoho.com``、``smtp.fastmail.com``）；
        以應用程式密碼登入
      - IMAP（``imap.mail.yahoo.com``、``imap.zoho.com``、``imap.fastmail.com``）
+   * - ``freemail`` (`Free Custom Domain Email <https://freecustomdomain.email/>`_)
+     - SMTP，``mail.freecustomdomain.email:465``，隱含式 TLS。使用完整信箱地址及 Freemail 控制台
+       **Mail apps** 中建立的郵件應用程式密碼。
+     - IMAP，``mail.freecustomdomain.email:993``，隱含式 TLS
    * - ``icloud``
      - SMTP，``smtp.mail.me.com:587``，STARTTLS；以應用程式密碼登入
      - IMAP，``imap.mail.me.com``
