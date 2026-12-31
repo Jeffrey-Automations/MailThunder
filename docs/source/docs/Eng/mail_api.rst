@@ -166,6 +166,10 @@ Accounts and Providers
      - SMTP on 465, implicit TLS (``smtp.mail.yahoo.com``, ``smtp.zoho.com``, ``smtp.fastmail.com``);
        log in with an app password
      - IMAP (``imap.mail.yahoo.com``, ``imap.zoho.com``, ``imap.fastmail.com``)
+   * - ``freemail`` (`Free Custom Domain Email <https://freecustomdomain.email/>`_)
+     - SMTP, ``mail.freecustomdomain.email:465``, implicit TLS. Use your full mailbox address and a mail app
+       password created in **Mail apps** in the Freemail dashboard.
+     - IMAP, ``mail.freecustomdomain.email:993``, implicit TLS
    * - ``icloud``
      - SMTP, ``smtp.mail.me.com:587``, STARTTLS; log in with an app password
      - IMAP, ``imap.mail.me.com``

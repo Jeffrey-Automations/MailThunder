@@ -59,6 +59,7 @@ _PASSWORD_PRESETS = {
     "icloud": MailServers("smtp.mail.me.com", STARTTLS_PORT, True, "imap.mail.me.com"),
     "zoho": MailServers("smtp.zoho.com", IMPLICIT_TLS_PORT, False, "imap.zoho.com"),
     "fastmail": MailServers("smtp.fastmail.com", IMPLICIT_TLS_PORT, False, "imap.fastmail.com"),
+    "freemail": MailServers("mail.freecustomdomain.email", IMPLICIT_TLS_PORT, False, "mail.freecustomdomain.email"),
 }
 # The servers of the providers MailThunder knows. Google's and Microsoft's are taken from the OAuth2 presets, so
 # both name the same hosts.
@@ -75,8 +76,8 @@ class MailAccount:
     An account and how it is reached.
 
     :param provider: a registered provider name: ``"google"`` (or ``"gmail"``), ``"microsoft"``,
-        ``"microsoft_graph"``, ``"yahoo"``, ``"icloud"``, ``"zoho"``, ``"fastmail"``, ``"file"``, or ``"smtp"`` for
-        any other SMTP / IMAP server, which needs ``servers``
+        ``"microsoft_graph"``, ``"yahoo"``, ``"icloud"``, ``"zoho"``, ``"fastmail"``, ``"freemail"``,
+        ``"file"``, or ``"smtp"`` for any other SMTP / IMAP server, which needs ``servers``
     :param auth: how the account logs in; by default what ``mail_thunder_content.json`` or the environment
         holds, looked up when the account first connects
     :param servers: the SMTP and IMAP servers, replacing the provider's own
